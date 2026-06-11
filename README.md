@@ -1,7 +1,7 @@
 # skillbox
 
-A small, open collection of **Claude skills** — reusable capabilities for
-[Claude Code](https://docs.claude.com/en/docs/claude-code) and the Claude desktop
+A custom collection of **AI skills** — reusable capabilities for
+AI tools like [Claude Code](https://docs.claude.com/en/docs/claude-code) or Claude desktop
 "Cowork" mode. Each skill lives in its own self-contained folder under
 [`skills/`](skills/); browse, copy, or install whichever you need.
 
