@@ -1,9 +1,10 @@
 # skillbox
 
-A small, open collection of **Claude skills** — reusable capabilities for
-[Claude Code](https://docs.claude.com/en/docs/claude-code) and the Claude desktop
-"Cowork" mode. Each skill lives in its own self-contained folder under
-[`skills/`](skills/); browse, copy, or install whichever you need.
+An open, tool-agnostic collection of **Agent Skills** — reusable capabilities for AI
+coding agents. Each skill is a folder under [`skills/`](skills/) containing a `SKILL.md`
+in the open [Agent Skills format](https://agents.md/) (the same `SKILL.md` convention is
+discovered natively by Claude Code, OpenCode, OpenClaw, OpenAI Codex, Cursor, and Gemini
+CLI). Browse, copy, or install whichever you need.
 
 ## Skills
 
@@ -13,23 +14,31 @@ A small, open collection of **Claude skills** — reusable capabilities for
 
 _More to come._
 
-## Using a skill
+## What a skill is
 
-Every skill folder is standalone and contains its own `README.md` with setup details.
-In general:
+A skill is just a folder with a `SKILL.md` — YAML frontmatter (`name`, `description`)
+followed by Markdown instructions — plus any supporting scripts, examples, or config.
+That format is portable: any agent that supports Agent Skills can discover and load it.
+The instructions are plain prose and the helper scripts are plain `bash`, so nothing here
+is tied to one vendor.
 
-**Claude Code** — copy the skill into your skills directory and invoke it by name:
+## Installing a skill in your agent
 
-```bash
-cp -r skills/<skill-name> ~/.claude/skills/
-# then in Claude Code:  /<skill-name>
-```
+Each agent discovers `skills/<name>/SKILL.md` from a skills directory (project-local or in
+your home config). Point your agent at this repo, or copy the skill folder into place:
 
-**Claude desktop (Cowork)** — Settings → Capabilities → add a skill, and point it at the
-`skills/<skill-name>/` folder (some skills also ship a one-click `*.skill` bundle).
+- **Claude Code** — `cp -r skills/<name> ~/.claude/skills/`, then invoke `/<name>`.
+- **OpenCode** — drop it in your project or `~/.config/opencode/skills/<name>/`; OpenCode
+  loads it on demand via its skill tool. See [OpenCode skills docs](https://opencode.ai/docs/skills/).
+- **OpenClaw** — place it under OpenClaw's skills directory (`skills/<name>/SKILL.md`).
+- **Codex / Cursor / Gemini CLI** — put the folder in the tool's skills path; all read the
+  same `SKILL.md` standard.
 
-A skill is just a folder with a `SKILL.md` (its instructions) plus any supporting
-scripts, examples, or config it needs.
+This repo also ships an [`AGENTS.md`](AGENTS.md) so AGENTS.md-aware agents understand the
+layout. Some skills include an optional `*.skill` bundle for the Claude desktop ("Cowork")
+one-click installer — that file is Cowork-only and safe to ignore elsewhere.
+
+Each skill folder has its own `README.md` with setup specific to that skill.
 
 ## Adding a new skill (convention)
 
@@ -38,14 +47,13 @@ skills/
 └── <skill-name>/
     ├── SKILL.md              # required — name + description frontmatter, then instructions
     ├── README.md             # what it does, install, usage
-    ├── scripts/              # optional helper scripts
-    ├── examples/             # optional sample output
-    └── <name>.skill          # optional one-click Cowork bundle (zip of SKILL.md)
+    ├── scripts/              # optional helper scripts (keep them portable: bash/python)
+    └── examples/             # optional sample output
 ```
 
-Keep each skill self-contained, document it in its own `README.md`, and add a row to the
-table above. Runtime data and local config are git-ignored (see `.gitignore`) so nothing
-machine-specific gets committed.
+Keep each skill self-contained and vendor-neutral, document it in its own `README.md`, and
+add a row to the table above. Runtime data and local config are git-ignored (see
+`.gitignore`) so nothing machine-specific gets committed.
 
 ## License
 

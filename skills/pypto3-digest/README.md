@@ -16,11 +16,12 @@ Two decoupled pieces:
 1. **The collector** (`scripts/collect.sh`) — plain bash. Clones/updates your repos and
    dumps the last N days of git history into a dated folder. No AI, no secrets; it uses
    your normal `git` auth.
-2. **The skill** (`SKILL.md`) — runs inside Claude (Claude Code or Cowork). It reads the
-   collected logs and writes the analysed, fully-cited digest.
+2. **The skill** (`SKILL.md`) — runs inside your AI coding agent (Claude Code, OpenCode,
+   OpenClaw, Codex, …). It reads the collected logs and writes the analysed, fully-cited
+   digest.
 
 ```
-your repos ──collect.sh──► DIGEST_HOME/DD-MM-YYYY/raw/*.log ──skill──► summary.html + summary.md
+your repos ──collect.sh──► DIGEST_HOME/DD-MM-YYYY/raw/*.log ──agent + SKILL.md──► summary.html + summary.md
 ```
 
 ## Quickstart
@@ -34,9 +35,9 @@ cp digest.config.example digest.config
 bash scripts/collect.sh            # first run clones everything (can take a while)
 ```
 
-Then install the skill in Claude (below) and ask: **"run pypto3-digest"**. It reads the
-freshly collected logs and writes `summary.html` + `summary.md` into the dated folder
-under `DIGEST_HOME`.
+Then install the skill in your agent (below) and ask it to **"run pypto3-digest"**. It
+reads the freshly collected logs and writes `summary.html` + `summary.md` into the dated
+folder under `DIGEST_HOME`.
 
 > Prerequisite: `git clone <your repo url>` must already work in your shell (SSH key or
 > HTTPS token). The collector uses whatever auth you already have.
@@ -50,12 +51,17 @@ under `DIGEST_HOME`.
 - `REPOS` — one `"name|clone-url"` per line.
 - `SCHED_HOUR` / `SCHED_MIN` / `SCHED_DOW` — when the weekly schedule runs.
 
-## Installing the skill in Claude
+## Installing the skill in your agent
 
-**Claude Code:** `cp -r . ~/.claude/skills/pypto3-digest` then invoke `/pypto3-digest`.
+The skill is the standard `SKILL.md` Agent Skills format, so any compatible agent can use it:
 
-**Cowork:** Settings → Capabilities → add a skill pointed at this folder, or double-click
-the bundled `pypto3-digest.skill`.
+- **Claude Code** — `cp -r . ~/.claude/skills/pypto3-digest`, then invoke `/pypto3-digest`.
+- **OpenCode** — copy this folder to `~/.config/opencode/skills/pypto3-digest/` (or keep it
+  in your project); it loads on demand.
+- **OpenClaw** — place this folder under OpenClaw's skills directory.
+- **Codex / Cursor / Gemini CLI** — drop it in the tool's skills path.
+- **Claude desktop (Cowork)** — Settings → Capabilities → add a skill pointed at this
+  folder, or double-click the bundled `pypto3-digest.skill`.
 
 ## Scheduling (optional)
 
@@ -67,10 +73,11 @@ bash scripts/install-schedule.sh --uninstall # remove
 macOS users can also just **double-click `scripts/collect.command`** for a manual refresh.
 
 **Fully automated analysis.** The scheduler only refreshes the *data*. To also produce the
-digest automatically, either create a Cowork scheduled task that invokes the
-`pypto3-digest` skill ~30 min after collection, or in Claude Code chain it in your cron
-job: `bash scripts/collect.sh && claude -p "/pypto3-digest"`. On laptops, cron only fires
-while awake; a `systemd` user timer with `Persistent=true` catches missed runs.
+digest automatically, have your agent run the skill after collection — e.g. chain it in the
+cron job (`bash scripts/collect.sh && <your-agent> run pypto3-digest`), or use a built-in
+scheduler (in Claude desktop, a Cowork scheduled task ~30 min after collection). On laptops,
+cron only fires while awake; a `systemd` user timer with `Persistent=true` catches missed
+runs.
 
 ## Output
 
