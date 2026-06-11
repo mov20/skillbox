@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Digest — sample</title>
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--ink:#e6e8ec;--mut:#9aa3b2;--line:#262b35;
+        --accent:#6ea8fe;--bad:#f2756b;--warn:#f0b429;--des:#c08cff;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:840px;margin:0 auto;padding:40px 24px 70px}
+  header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+  h1{font-size:25px;margin:0 0 6px}
+  .sub{color:var(--mut);font-size:14px}
+  h2{font-size:18px;margin:30px 0 8px}
+  h3{font-size:15px;margin:18px 0 4px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(110,168,254,.35)}
+  a:hover{border-bottom-color:var(--accent)}
+  .lede{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--mut)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px}
+  .t-dev{background:rgba(110,168,254,.15);color:var(--accent)}
+  .t-iface{background:rgba(240,180,41,.15);color:var(--warn)}
+  .t-des{background:rgba(192,140,255,.16);color:var(--des)}
+  ul{padding-left:18px} li{margin:7px 0}
+  .risk b{color:var(--bad)}
+  .refs{font-size:13.5px;color:var(--mut)} .refs b{color:var(--ink)}
+  .note{color:var(--mut);font-size:13px;border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Weekly Activity Digest — <em>sample</em></h1>
+  <div class="sub">7 days to 11 Jun 2026 · 3 repos · 48 commits · synthetic data for illustration</div>
+</header>
+
+<table>
+  <thead><tr><th>Repo</th><th>Commits</th><th>Files</th><th>+ins</th><th>−del</th><th style="text-align:left">Role</th></tr></thead>
+  <tbody>
+    <tr><td>core</td><td>22</td><td>140</td><td>5,300</td><td>1,100</td><td style="text-align:left">Engine</td></tr>
+    <tr><td>models</td><td>18</td><td>74</td><td>3,100</td><td>900</td><td style="text-align:left">Model zoo</td></tr>
+    <tr><td>runtime</td><td>8</td><td>40</td><td>2,000</td><td>300</td><td style="text-align:left">Task runtime</td></tr>
+  </tbody>
+</table>
+
+<div class="lede"><strong>The week in one read.</strong> Work centred on the new
+streaming scheduler in <em>core</em>
+(<a href="https://github.com/acme-ml/core/pull/210" target="_blank" rel="noopener">#210</a>),
+with <em>models</em> adapting to the changed scheduler API
+(<a href="https://github.com/acme-ml/models/pull/88" target="_blank" rel="noopener">#88</a>).
+A revert in <em>runtime</em>
+(<a href="https://github.com/acme-ml/runtime/pull/41" target="_blank" rel="noopener">#41</a>)
+is the main thing to watch.</div>
+
+<h2>Cross-cutting themes</h2>
+<h3>1. Streaming scheduler API <span class="tag t-iface">interface</span></h3>
+<p>core introduced a streaming scheduler interface
+(<a href="https://github.com/acme-ml/core/pull/210" target="_blank" rel="noopener">#210</a>)
+and models updated every call site to match
+(<a href="https://github.com/acme-ml/models/pull/88" target="_blank" rel="noopener">#88</a>) —
+a coordinated contract change across two repos.</p>
+<h3>2. Model coverage <span class="tag t-dev">development</span></h3>
+<p>models added two new architectures
+(<a href="https://github.com/acme-ml/models/pull/85" target="_blank" rel="noopener">#85</a>,
+<a href="https://github.com/acme-ml/models/pull/86" target="_blank" rel="noopener">#86</a>).</p>
+
+<h2>Notable &amp; risky</h2>
+<ul class="risk">
+  <li><b>A scheduler optimization was reverted</b> in runtime
+  (<a href="https://github.com/acme-ml/runtime/pull/41" target="_blank" rel="noopener">#41</a>) —
+  expect a retry.</li>
+</ul>
+
+<h2>Stalled / gaps</h2>
+<ul><li>runtime moved little this week beyond the revert.</li></ul>
+
+<h2 id="references">References</h2>
+<div class="refs">
+<p><b>core</b> —
+<a href="https://github.com/acme-ml/core/pull/210" target="_blank" rel="noopener">#210</a> streaming scheduler</p>
+<p><b>models</b> —
+<a href="https://github.com/acme-ml/models/pull/88" target="_blank" rel="noopener">#88</a> scheduler API adoption ·
+<a href="https://github.com/acme-ml/models/pull/85" target="_blank" rel="noopener">#85</a> new arch A ·
+<a href="https://github.com/acme-ml/models/pull/86" target="_blank" rel="noopener">#86</a> new arch B</p>
+<p><b>runtime</b> —
+<a href="https://github.com/acme-ml/runtime/pull/41" target="_blank" rel="noopener">#41</a> revert scheduler opt</p>
+</div>
+
+<div class="note">Sample output — acme-ml is a fictional org; links are illustrative.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# pypto3-digest configuration
+# Copy this file to "digest.config" (same folder) and edit it.
+#   cp digest.config.example digest.config
+# This file is shell-sourced, so keep the simple KEY=value / array syntax.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Where collected logs and generated digests are written.
+# Everything the tool produces lives under here; it never touches your real
+# working copies of the repos.
+DIGEST_HOME="$HOME/pypto3-digest-data"
+
+# Look-back window, in days.
+DAYS=7
+
+# Optional: a path *inside one of the cloned repos* to an architecture/ecosystem
+# doc that explains how the repos relate. The skill uses it to tell "design"
+# changes from "development" changes. Leave empty ("") to skip.
+ECOSYSTEM_DOC=""
+
+# Repos to track. One entry per line, format:  "name|clone-url"
+#   - name      : short label + the local folder + the GitHub link base
+#   - clone-url : HTTPS or SSH — whatever your local `git clone` is set up for
+# Make sure `git clone <url>` already works for you before running the collector.
+REPOS=(
+  "repo-one|https://github.com/your-org/repo-one.git"
+  "repo-two|https://github.com/your-org/repo-two.git"
+  "repo-three|https://github.com/your-org/repo-three.git"
+)
+
+# Weekly schedule used by scripts/install-schedule.sh
+# DOW: 0=Sunday, 1=Monday, ... 6=Saturday
+SCHED_HOUR=9
+SCHED_MIN=0
+SCHED_DOW=2          # Tuesday

@@ -1,0 +1,12 @@
+# Local per-skill config (copied from *.example)
+**/digest.config
+
+# Generated data / caches produced by skills at runtime (not source)
+**/repos/
+*-data/
+**/[0-9][0-9]-[0-9][0-9]-[0-9][0-9][0-9][0-9]/
+**/last-run.log
+
+# OS / editor noise
+.DS_Store
+*.swp
